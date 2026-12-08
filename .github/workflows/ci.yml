@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  runtime:
+    name: Runtime tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test --workspace agent-rails
+
+  demo:
+    name: Demo app + simulated agent session
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: examples/angular-demo/package-lock.json
+      - run: npm ci
+        working-directory: examples/angular-demo
+      - name: Gate checks pass on a clean tree
+        working-directory: examples/angular-demo
+        run: |
+          npx tsc --noEmit -p tsconfig.app.json
+          npx eslint --max-warnings=0 src
+          npx ng test --watch=false
+      - name: Harness catches every scenario
+        run: node examples/simulate-session.mjs
