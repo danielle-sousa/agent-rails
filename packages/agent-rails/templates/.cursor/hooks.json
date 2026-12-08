@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "hooks": {
+    "preToolUse": [
+      { "command": "node .agent-rails/bin/rails.mjs guard", "matcher": "Write|Delete|Read|Shell", "timeout": 10 }
+    ],
+    "postToolUse": [
+      { "command": "node .agent-rails/bin/rails.mjs check", "matcher": "Write", "timeout": 120 }
+    ],
+    "stop": [
+      { "command": "node .agent-rails/bin/rails.mjs gate", "timeout": 600, "loop_limit": 2 }
+    ]
+  }
+}
