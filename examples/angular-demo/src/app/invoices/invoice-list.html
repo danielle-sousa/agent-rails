@@ -1,0 +1,34 @@
+<section class="list" aria-labelledby="invoices-title">
+  <header class="list__header">
+    <h2 id="invoices-title">Faturas</h2>
+    <p class="list__total">
+      Total a receber: <strong>{{ store.totalOpen() | currency: 'BRL' }}</strong>
+    </p>
+  </header>
+
+  <fieldset class="list__filters">
+    <legend>Filtrar por status</legend>
+    @for (filter of filters; track filter.value) {
+      <label class="list__filter">
+        <input
+          type="radio"
+          name="status"
+          [value]="filter.value"
+          [checked]="store.filter() === filter.value"
+          (change)="store.filter.set(filter.value)"
+        />
+        {{ filter.label }}
+      </label>
+    }
+  </fieldset>
+
+  <ul class="list__items" aria-live="polite">
+    @for (invoice of store.visible(); track invoice.id) {
+      <li>
+        <app-invoice-card [invoice]="invoice" (markAsPaid)="store.markAsPaid($event)" />
+      </li>
+    } @empty {
+      <li class="list__empty">Nenhuma fatura com esse status.</li>
+    }
+  </ul>
+</section>

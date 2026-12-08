@@ -1,0 +1,27 @@
+<article class="card" [attr.aria-labelledby]="'invoice-' + invoice().id">
+  <header class="card__header">
+    <h3 class="card__customer" [id]="'invoice-' + invoice().id">{{ invoice().customer }}</h3>
+    <span class="card__status" [attr.data-status]="invoice().status">{{ statusLabel() }}</span>
+  </header>
+
+  <dl class="card__details">
+    <div>
+      <dt>Fatura</dt>
+      <dd class="mono">{{ invoice().id }}</dd>
+    </div>
+    <div>
+      <dt>Vencimento</dt>
+      <dd>{{ invoice().dueDate | date: 'dd/MM/yyyy' }}</dd>
+    </div>
+    <div>
+      <dt>Valor</dt>
+      <dd class="card__amount">{{ invoice().amount | currency: 'BRL' }}</dd>
+    </div>
+  </dl>
+
+  @if (canPay()) {
+    <button type="button" class="card__action" (click)="markAsPaid.emit(invoice().id)">
+      Marcar fatura {{ invoice().id }} como paga
+    </button>
+  }
+</article>

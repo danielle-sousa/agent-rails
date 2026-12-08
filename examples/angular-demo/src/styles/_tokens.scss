@@ -1,0 +1,42 @@
+// Design tokens. This is the only stylesheet allowed to contain raw color values;
+// agent-rails rejects hex/rgb/hsl literals anywhere else under src/app.
+
+:root {
+  // Surfaces (dark, graphite)
+  --color-bg: #0f0f12;
+  --color-surface: #18181d;
+  --color-surface-raised: #222229;
+  --color-border: #34343d;
+
+  // Text
+  --color-text: #f4f4f6;
+  --color-text-muted: #a8a8b3;
+
+  // Brand (violet)
+  --color-accent: #a78bfa;
+  --color-accent-strong: #8b5cf6;
+  --color-on-accent: #0f0f12;
+
+  // Status
+  --color-success: #4ade80;
+  --color-danger: #f87171;
+
+  // Focus ring
+  --focus-ring: 0 0 0 3px #c4b5fd;
+
+  // Spacing scale
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+
+  // Radii
+  --radius-sm: 0.375rem;
+  --radius-md: 0.75rem;
+
+  // Type
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+}

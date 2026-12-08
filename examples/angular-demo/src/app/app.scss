@@ -1,0 +1,10 @@
+.shell {
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: var(--space-8) var(--space-4);
+}
+
+.shell__title {
+  margin: 0 0 var(--space-8);
+  font-size: 1.75rem;
+}

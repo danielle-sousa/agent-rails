@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "hooks": {
+    "preToolUse": [
+      {
+        "type": "command",
+        "bash": "node .agent-rails/bin/rails.mjs guard",
+        "powershell": "node .agent-rails/bin/rails.mjs guard",
+        "cwd": ".",
+        "timeoutSec": 10
+      }
+    ],
+    "postToolUse": [
+      {
+        "type": "command",
+        "bash": "node .agent-rails/bin/rails.mjs check",
+        "powershell": "node .agent-rails/bin/rails.mjs check",
+        "cwd": ".",
+        "timeoutSec": 120
+      }
+    ],
+    "agentStop": [
+      {
+        "type": "command",
+        "bash": "node .agent-rails/bin/rails.mjs gate",
+        "powershell": "node .agent-rails/bin/rails.mjs gate",
+        "cwd": ".",
+        "timeoutSec": 600
+      }
+    ]
+  }
+}
